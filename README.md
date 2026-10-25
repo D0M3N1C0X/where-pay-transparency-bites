@@ -1,9 +1,9 @@
 <picture>
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23645870.svg)](https://doi.org/10.5281/zenodo.23645870)
   <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
   <img alt="The published pay gap understates what employers will find: 14.6% inside the same sector against 12.2% published in the EU; Italy 3.8% published, 14.4% inside sectors; 22 of 27 Member States." src="site-assets/cover-light.png">
 </picture>
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23645870.svg)](https://doi.org/10.5281/zenodo.23645870)
 
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/"><b>Read the article</b></a> ·
