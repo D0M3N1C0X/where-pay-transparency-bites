@@ -24,6 +24,10 @@ a <- run_analysis()
 f <- facts(a)
 ```
 
+```{=html}
+<nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span>Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/" aria-current="step"><b>1</b><span>What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><b>2</b><span>Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span>Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span>Report and explain</span></a></li></ol></nav>
+```
+
 ::: {.lede}
 From June 2027, every employer in the EU with 250 or more workers has to report its gender pay
 gap every year (from 150 workers, every three years), and to justify, fix or jointly assess any gap of 5% or more between women and men
