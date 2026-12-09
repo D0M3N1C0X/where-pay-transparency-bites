@@ -130,20 +130,29 @@ On macOS 13, Quarto's bundled Sass compiler does not start; point `QUARTO_DART_S
 
 See [`CITATION.cff`](CITATION.cff). The repository is set up for Zenodo archiving ([`.zenodo.json`](.zenodo.json)); the DOI will be added here with the first archived release.
 
+<!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+## Part of one system
+
+<a href="https://d0m3n1c0x.github.io/map/#map-where-pay-transparency-bites"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/where-pay-transparency-bites-dark.svg">
+  <img alt="Map of the portfolio with where-pay-transparency-bites highlighted: takes from nothing, it is a starting point; gives to pay-transparency-readiness-kit." src="https://d0m3n1c0x.github.io/map/img/where-pay-transparency-bites-light.svg" width="100%">
+</picture></a>
+
+**On its own:** A reproducible decomposition of Eurostat data for all 27 Member States, in R and Quarto, with an article, a working paper and a dashboard.
+**In the system:** It sets the expectation the employer is measured against: its national figures become the benchmark in the pay transparency kit.
+
+| | |
+|---|---|
+| **Takes from** | nothing: it is a starting point |
+| **Gives to** | [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (national benchmarks, coming) |
+
+[See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
+<!-- portfolio-map:end -->
+
 ## About
 
 Built by **Domenico Perroni**: HR advisory for the Italian market, people analytics and reward, based in Kraków.
 [GitHub profile](https://github.com/D0M3N1C0X) · [LinkedIn](https://www.linkedin.com/in/domenico-perroni) · [ORCID](https://orcid.org/0009-0001-8806-5188)
-
-**More from the same portfolio**
-
-- [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) — the employer's side of the same Directive: a live Excel model reconciled with pandas, a board briefing and a readiness checklist, with the [report online](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/)
-- [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) — the people budget of the organisation in hr-people-analytics: Italian and Polish employer costs, the FY2026 budget variance and FY2027 scenarios in a live Excel model reconciled with pandas, with the [memo online](https://d0m3n1c0x.github.io/workforce-cost-model/)
-- [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) — from family pay bands to one range per grade and country for the same organisation: Eurostat market pricing for four countries, a live Excel model reconciled with pandas, and a [pay range finder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/ads.html) for job ads
-- [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) — attrition drivers, EU pay-transparency exposure and HR service-desk performance on a synthetic 4,000-employee organisation, with the [report online](https://d0m3n1c0x.github.io/hr-people-analytics/)
-- [engagement-survey-analytics](https://github.com/D0M3N1C0X/engagement-survey-analytics) — an employee engagement survey analysed end to end, with a [live dashboard](https://d0m3n1c0x.github.io/engagement-survey-analytics/) you can filter in the browser
-- [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent) — a job search run as a pipeline: public ATS board APIs, explainable fit scoring, funnel analytics
-- [pompei-stratificata](https://github.com/D0M3N1C0X/pompei-stratificata) — Pompeii and Herculaneum from AD 79 to today, a [walkable model](https://d0m3n1c0x.github.io/pompei-stratificata/) with a sourced documentary dossier, in six languages
 
 Code under the MIT licence; article, paper, figures and tables under CC BY 4.0
 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Data: Eurostat.
