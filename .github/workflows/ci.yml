@@ -19,6 +19,10 @@ jobs:
           r-version: "4.6.1"
           use-public-rspm: true
 
+      - name: System libraries for systemfonts, textshaping and svglite
+        # Once the renv cache expires these packages build from source and need the headers.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev
+
       - uses: r-lib/actions/setup-renv@v2
 
       - uses: quarto-dev/quarto-actions/setup@v2
