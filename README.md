@@ -19,6 +19,8 @@
   <img alt="Licence: MIT and CC BY 4.0" src="https://img.shields.io/badge/licence-MIT%20%2F%20CC%20BY%204.0-6e6e73">
 </p>
 
+<p align="center"><sub><b>Step 1 of 4</b> in <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">pay transparency, from the data to the report</a>: <b>what to expect</b> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">measure your gap</a> (it sets an employer's figure against this project's) → <a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/">set fair ranges</a> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report">report and explain</a>.</sub></p>
+
 ## Why this matters
 
 From June 2027, every EU employer with 250 or more workers must report its gender pay gap every year (employers with
