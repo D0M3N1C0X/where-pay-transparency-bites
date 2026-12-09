@@ -146,7 +146,7 @@ See [`CITATION.cff`](CITATION.cff). The repository is set up for Zenodo archivin
 | | |
 |---|---|
 | **Takes from** | nothing: it is a starting point |
-| **Gives to** | [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (national benchmarks, coming) |
+| **Gives to** | [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (national benchmarks) |
 
 [See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
 <!-- portfolio-map:end -->
