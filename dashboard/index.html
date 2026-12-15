@@ -202,9 +202,11 @@ function choose(geo) {
 }
 select.addEventListener('change', () => choose(select.value));
 document.getElementById('reset').addEventListener('click', () => choose(EU));
-const fromHash = () => decodeURIComponent(location.hash.slice(1));
-if (NAME[fromHash()]) state.geo = fromHash();
-window.addEventListener('hashchange', () => { if (NAME[fromHash()] && fromHash() !== state.geo) choose(fromHash()); });
+// Only a country code the page knows is accepted (own keys only, so "#constructor" is not one).
+const fromHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+const known = geo => Object.prototype.hasOwnProperty.call(NAME, geo);
+if (known(fromHash())) state.geo = fromHash();
+window.addEventListener('hashchange', () => { if (known(fromHash()) && fromHash() !== state.geo) choose(fromHash()); });
 
 // ---- tooltip --------------------------------------------------------------------------------
 const tip = document.getElementById('tooltip');

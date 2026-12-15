@@ -41,14 +41,26 @@ jobs:
           git diff --exit-code --stat -- outputs dashboard \
             || (echo "::error::Rebuilding changed a committed output" && exit 1)
 
-      - name: Render the article and the working paper
+      - name: Render the article, the working paper and the brief
         run: quarto render
+
+      - name: The brief is one page
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          pdf = Path("_site/brief/brief.pdf").read_bytes()
+          pages = len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", pdf))
+          assert pages == 1, f"brief.pdf runs to {pages} pages; shorten R/brief.R"
+          print(f"brief.pdf: 1 page, {len(pdf):,} bytes")
+          PY
 
       - name: Assemble the site
         run: |
           mkdir -p site/dashboard
           cp _site/article/index.html site/index.html
           cp _site/paper/paper.pdf site/paper.pdf
+          cp _site/brief/brief.pdf site/brief.pdf
           cp dashboard/index.html site/dashboard/index.html
           cp -r figures site/figures
 

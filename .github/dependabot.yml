@@ -1,0 +1,12 @@
+# Workflows run third-party actions with this repository's token: keep them current, once a month, in one PR.
+# R packages are pinned in renv.lock on purpose (every table is rebuilt and compared in CI). Dependabot does not
+# read renv.lock, so R packages are updated by hand with renv::update() and a full rebuild.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

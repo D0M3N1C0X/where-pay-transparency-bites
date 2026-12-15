@@ -8,7 +8,8 @@
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/"><b>Read the article</b></a> ·
   <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/">Explore every country</a> ·
-  <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf">Working paper (PDF)</a>
+  <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf">Working paper (PDF)</a> ·
+  <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/brief.pdf">One-page brief (PDF)</a>
 </p>
 
 <p align="center">
@@ -54,6 +55,7 @@ exposure to annual reporting, and its public and private, and age, breakdowns.
 |---|---|---|
 | [Article](https://d0m3n1c0x.github.io/where-pay-transparency-bites/) | HR, reward and legal teams | The findings in eight sections, answer first, with what employers should do before June 2027. |
 | [Dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) | anyone | One HTML file: pick a country and see its gap over time, its sector by sector decomposition, its exposure to annual reporting, and its public/private and age breakdowns. |
+| [One-page brief](https://d0m3n1c0x.github.io/where-pay-transparency-bites/brief.pdf) | heads of reward and HR | One A4 page: what the first report will show against the national figure, the eight countries where the headline hides most, and what to do before June 2027. |
 | [Working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf) | researchers and reviewers | Data, method, results, robustness checks, limitations and a full country table. |
 | [`outputs/`](outputs/) | analysts | Every result as a tidy CSV. |
 | [`docs/sources.md`](docs/sources.md) | reviewers | The source and status of every statement that does not come from the code. |
@@ -72,8 +74,9 @@ exposure to annual reporting, and its public and private, and age, breakdowns.
   some.
 - **EU figures the way Eurostat makes them.** The EU gap is the employee-weighted mean of national
   gaps (12.2%); pooling EU earnings would give 13.2%.
-- **No number typed by hand.** The article and the paper take every figure from the code; the test
-  suite checks the paper's abstract and this README's headline claims against it.
+- **No number typed by hand.** The article, the paper and the brief take every figure from the code;
+  the test suite checks the paper's abstract, this README's headline claims and every percentage in the
+  brief against it.
 
 <details>
 <summary><b>For engineers: how it works, how to run it, what is inside</b></summary>
@@ -99,7 +102,7 @@ renv::restore()                 # the exact package versions in renv.lock
 ```bash
 Rscript tests/testthat.R        # decomposition identities and reconciliation
 Rscript scripts/build.R         # outputs/, figures/, dashboard/index.html
-quarto render                   # article and working paper into _site/
+quarto render                   # article, working paper and one-page brief into _site/
 Rscript scripts/fetch.R         # optional: refresh the Eurostat snapshots
 ```
 
@@ -115,10 +118,12 @@ On macOS 13, Quarto's bundled Sass compiler does not start; point `QUARTO_DART_S
 │   ├── analysis.R       run_analysis(): every result in one place
 │   ├── numbers.R        the figures quoted in the text
 │   ├── figures.R        every chart
+│   ├── brief.R          the one-page brief: its figures and its Typst page
 │   └── theme.R          the portfolio's palette and chart style
 ├── scripts/             fetch.R, build.R
 ├── article/             the article (Quarto, HTML)
 ├── paper/               the working paper (Quarto, Typst PDF) and its bibliography
+├── brief/               the one-page brief (Quarto, Typst PDF) and its font (Inter, OFL)
 ├── dashboard/           template.html and the built single-file dashboard
 ├── outputs/             results as CSV
 ├── figures/             README charts (SVG)
@@ -130,7 +135,11 @@ On macOS 13, Quarto's bundled Sass compiler does not start; point `QUARTO_DART_S
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff). The repository is set up for Zenodo archiving ([`.zenodo.json`](.zenodo.json)); the DOI will be added here with the first archived release.
+Perroni, D. (2026). *Where pay transparency bites: sectoral composition, enterprise size and the EU gender pay gap
+before Directive (EU) 2023/970*. Working paper, Zenodo. [doi:10.5281/zenodo.23645870](https://doi.org/10.5281/zenodo.23645870)
+
+See [`CITATION.cff`](CITATION.cff). What changed and when: [`CHANGELOG.md`](CHANGELOG.md). Security:
+[`SECURITY.md`](SECURITY.md).
 
 <!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
 ## Part of one system

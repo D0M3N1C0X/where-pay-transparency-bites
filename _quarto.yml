@@ -5,6 +5,7 @@ project:
   render:
     - article/index.qmd
     - paper/paper.qmd
+    - brief/brief.qmd
 
 execute:
   echo: false
