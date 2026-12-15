@@ -38,7 +38,7 @@ that report every year.
 :::
 
 *Explore every country in the [interactive dashboard](dashboard/) · read the
-[working paper](paper.pdf) (PDF)*
+[working paper](paper.pdf) (PDF) · take the [one-page brief](brief.pdf) (PDF)*
 
 ## The short version
 

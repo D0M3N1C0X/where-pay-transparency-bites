@@ -1,0 +1,29 @@
+---
+pagetitle: "Where pay transparency bites: the one-page brief"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.5cm
+      y: 1.3cm
+    mainfont: Inter
+    fontsize: 8.6pt
+    font-paths: fonts
+    page-numbering: false
+    keep-typ: false
+---
+
+```{r setup}
+# One page for a head of reward or HR director: what to expect from the first report, where, and what to do.
+# Every figure comes from run_analysis() and facts(); the text carries no number typed by hand, except the
+# Directive's own dates and thresholds. tests/testthat/test-brief.R checks this file; CI checks it is one page.
+suppressPackageStartupMessages({library(dplyr); library(tidyr)})
+for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(f)
+a <- run_analysis()
+f <- facts(a)
+b <- brief_facts(a)
+```
+
+```{r page, results = "asis"}
+cat(brief_typst(f, b))
+```
