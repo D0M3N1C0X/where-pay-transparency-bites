@@ -54,7 +54,7 @@ exposure to annual reporting, and its public and private, and age, breakdowns.
 | Output | For | What is in it |
 |---|---|---|
 | [Article](https://d0m3n1c0x.github.io/where-pay-transparency-bites/) | HR, reward and legal teams | The findings in eight sections, answer first, with what employers should do before June 2027. |
-| [Dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) | anyone | One HTML file: pick a country and see its gap over time, its sector by sector decomposition, its exposure to annual reporting, and its public/private and age breakdowns. |
+| [Dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) | anyone | One HTML file, in English and Italian: pick a country and see its gap over time, its sector by sector decomposition, its exposure to annual reporting, and its public/private and age breakdowns. |
 | [One-page brief](https://d0m3n1c0x.github.io/where-pay-transparency-bites/brief.pdf) | heads of reward and HR | One A4 page: what the first report will show against the national figure, the eight countries where the headline hides most, and what to do before June 2027. |
 | [Working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf) | researchers and reviewers | Data, method, results, robustness checks, limitations and a full country table. |
 | [`outputs/`](outputs/) | analysts | Every result as a tidy CSV. |
