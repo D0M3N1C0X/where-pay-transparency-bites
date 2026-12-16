@@ -279,10 +279,14 @@ document.getElementById('retrieved').textContent = [].concat(D.meta.retrieved).j
 const select = document.getElementById('country');
 const fillSelect = () => { select.innerHTML = D.countries.slice().sort((a, b) => (a.geo === EU ? -1 : b.geo === EU ? 1 : NAME[a.geo].localeCompare(NAME[b.geo], lang))).map(c => `<option value="${c.geo}">${esc(NAME[c.geo])}</option>`).join(''); select.value = state.geo; };
 fillSelect();
+// Whatever the page reads back (a click, the menu, the address) is only used to find a country in the data, so what
+// is drawn and stored always comes from the data itself.
 function choose(geo) {
-  state.geo = geo;
-  select.value = geo;
-  try { history.replaceState(null, '', `#${geo}`); } catch (e) {}
+  const c = D.countries.find(c => c.geo === geo);
+  if (!c) return;
+  state.geo = c.geo;
+  select.value = c.geo;
+  try { history.replaceState(null, '', `#${c.geo}`); } catch (e) {}
   render();
 }
 select.addEventListener('change', () => choose(select.value));
@@ -290,7 +294,7 @@ document.getElementById('reset').addEventListener('click', () => choose(EU));
 // Only a country code the page knows is accepted (own keys only, so "#constructor" is not one).
 const fromHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
 const known = geo => Object.prototype.hasOwnProperty.call(NAME_EN, geo);
-if (known(fromHash())) state.geo = fromHash();
+if (known(fromHash())) state.geo = D.countries.find(c => c.geo === fromHash()).geo;
 window.addEventListener('hashchange', () => { if (known(fromHash()) && fromHash() !== state.geo) choose(fromHash()); });
 
 // ---- tooltip --------------------------------------------------------------------------------
