@@ -257,9 +257,9 @@ try { lang = [new URLSearchParams(location.search).get('lang'), localStorage.get
 const t = (k, v = {}) => String((T[lang] && T[lang][k]) ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => (n in v ? v[n] : `{${n}}`));
 const EU = 'EU27_2020';
 const NAME_EN = Object.fromEntries(D.countries.map(c => [c.geo, c.name]));
-const NAME = new Proxy(NAME_EN, {get: (o, k) => (lang === 'it' && IT_COUNTRY[k]) || o[k]});
+const name = geo => (lang === 'it' && IT_COUNTRY[geo]) || NAME_EN[geo];
 const SECTION_EN = Object.fromEntries(D.sections.map(s => [s.code, s.name]));
-const SECTION = new Proxy(SECTION_EN, {get: (o, k) => (lang === 'it' && IT_SECTION[k]) || o[k]});
+const section = code => (lang === 'it' && IT_SECTION[code]) || SECTION_EN[code];
 const index = (arr, key = 'geo') => arr.reduce((m, r) => ((m[r[key]] = m[r[key]] || []).push(r), m), {});
 const DEC = Object.fromEntries(D.decomposition.map(r => [r.geo, r]));
 const EXP = Object.fromEntries(D.exposure.map(r => [r.geo, r]));
@@ -277,7 +277,7 @@ document.getElementById('retrieved').textContent = [].concat(D.meta.retrieved).j
 
 // ---- controls -------------------------------------------------------------------------------
 const select = document.getElementById('country');
-const fillSelect = () => { select.innerHTML = D.countries.slice().sort((a, b) => (a.geo === EU ? -1 : b.geo === EU ? 1 : NAME[a.geo].localeCompare(NAME[b.geo], lang))).map(c => `<option value="${c.geo}">${esc(NAME[c.geo])}</option>`).join(''); select.value = state.geo; };
+const fillSelect = () => { select.innerHTML = D.countries.slice().sort((a, b) => (a.geo === EU ? -1 : b.geo === EU ? 1 : name(a.geo).localeCompare(name(b.geo), lang))).map(c => `<option value="${esc(c.geo)}">${esc(name(c.geo))}</option>`).join(''); select.value = state.geo; };
 fillSelect();
 // Whatever the page reads back (a click, the menu, the address) is only used to find a country in the data, so what
 // is drawn and stored always comes from the data itself.
@@ -323,7 +323,7 @@ function tiles() {
   const last = series[series.length - 1], first = series.find(r => r.year === 2010);
   const change = last && first ? t('since2010', {v: pts(last.gap - first.gap)}) : '';
   const tilesHtml = [
-    [t('pubGap', {y: 2022}), pct(dec && dec.official), NAME[g]],
+    [t('pubGap', {y: 2022}), pct(dec && dec.official), name(g)],
     [t('within'), pct(dec && dec.within), dec ? t('against', {v: pts(dec.within - dec.official)}) : ''],
     [t('emp250'), exp ? `${num(exp.share_250 * 100, 0)}%` : '–', t('reportFrom')],
     [t('pubGap', {y: last ? last.year : ''}), pct(last && last.gap), change],
@@ -341,9 +341,9 @@ function dumbbell() {
   document.getElementById('dumbbell').innerHTML = rows.map(r => {
     const sel = r.geo === state.geo;
     const a = x(r.official), b = x(r.within);
-    const tip = t('tipDb', {c: NAME[r.geo], o: pct(r.official), w: pct(r.within), b: pts(r.between)});
-    return `<div class="row${sel ? ' sel' : ''}" role="button" tabindex="0" data-geo="${r.geo}" data-tip="${esc(tip)}">
-      <span class="name">${esc(NAME[r.geo])}</span>
+    const tip = t('tipDb', {c: name(r.geo), o: pct(r.official), w: pct(r.within), b: pts(r.between)});
+    return `<div class="row${sel ? ' sel' : ''}" role="button" tabindex="0" data-geo="${esc(r.geo)}" data-tip="${esc(tip)}">
+      <span class="name">${esc(name(r.geo))}</span>
       <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
         <line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" class="base-line"/>
         <line x1="${a}" x2="${b}" y1="${H / 2}" y2="${H / 2}" stroke="var(--context)" stroke-width="2"/>
@@ -365,7 +365,7 @@ function trend() {
   const lines = [[g, 'var(--s1)']];
   if (g !== EU) lines.push([EU, 'var(--s2)']);
   document.getElementById('trend-legend').innerHTML = lines.map(([geo, c]) =>
-    `<span><i class="key" style="background:${c}"></i>${esc(NAME[geo])}</span>`).join('');
+    `<span><i class="key" style="background:${c}"></i>${esc(name(geo))}</span>`).join('');
   const data = lines.map(([geo, c]) => ({geo, c, pts: (SERIES[geo] || []).filter(r => r.year >= 2010).sort((a, b) => a.year - b.year)}));
   const years = [...new Set(data.flatMap(d => d.pts.map(p => p.year)))].sort();
   const all = data.flatMap(d => d.pts.map(p => p.gap));
@@ -392,7 +392,7 @@ function trend() {
     const box = rect.getBoundingClientRect();
     const yr = Math.round(years[0] + (ev.clientX - box.left) / box.width * (years[years.length - 1] - years[0]));
     cross.setAttribute('x1', x(yr)); cross.setAttribute('x2', x(yr)); cross.setAttribute('visibility', 'visible');
-    const text = [String(yr)].concat(data.map(d => { const p = d.pts.find(q => q.year === yr); return `${NAME[d.geo]}: ${pct(p && p.gap)}`; }));
+    const text = [String(yr)].concat(data.map(d => { const p = d.pts.find(q => q.year === yr); return `${name(d.geo)}: ${pct(p && p.gap)}`; }));
     showTip(text.join('\n'), ev.clientX, ev.clientY);
   });
   rect.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.opacity = 0; });
@@ -417,11 +417,11 @@ function scatter() {
   const sorted = pts.slice().sort((a, b) => (a.geo === state.geo) - (b.geo === state.geo));
   svg += sorted.map(p => {
     const sel = p.geo === state.geo;
-    const tip = t('tipSc', {c: NAME[p.geo], w: pct(p.within), s: `${num(p.share, 0)}%`});
-    return `<g data-tip="${esc(tip)}" data-geo="${p.geo}" style="cursor:pointer">
+    const tip = t('tipSc', {c: name(p.geo), w: pct(p.within), s: `${num(p.share, 0)}%`});
+    return `<g data-tip="${esc(tip)}" data-geo="${esc(p.geo)}" style="cursor:pointer">
       <circle cx="${x(p.within)}" cy="${y(p.share)}" r="11" fill="transparent"/>
       <circle cx="${x(p.within)}" cy="${y(p.share)}" r="${sel ? 6.5 : 4.5}" fill="${sel ? 'var(--s1)' : 'var(--context)'}" stroke="var(--surface)" stroke-width="2"/>
-      ${sel ? `<text x="${x(p.within) + 10}" y="${y(p.share) + 4}" class="lbl sel">${esc(NAME[p.geo])}</text>` : ''}</g>`;
+      ${sel ? `<text x="${x(p.within) + 10}" y="${y(p.share) + 4}" class="lbl sel">${esc(name(p.geo))}</text>` : ''}</g>`;
   }).join('');
   svg += '</svg>';
   const host = document.getElementById('scatter');
@@ -432,7 +432,7 @@ function scatter() {
 // ---- sectors --------------------------------------------------------------------------------
 function sectors() {
   const g = state.geo;
-  document.getElementById('sectors-title').textContent = g === EU ? t('seA') : t('seC', {c: NAME[g]});
+  document.getElementById('sectors-title').textContent = g === EU ? t('seA') : t('seC', {c: name(g)});
   const host = document.getElementById('sectors');
   const rows = (SECTORS[g] || []).slice().sort((a, b) => b.within - a.within);
   if (!rows.length) { host.innerHTML = `<p class="empty">${esc(t('seEmpty'))}</p>`; return; }
@@ -446,7 +446,7 @@ function sectors() {
   };
   host.innerHTML = `<table><thead><tr><th>${esc(t('thSector'))}</th><th>${esc(t('thWomen'))}</th><th>${esc(t('thMen'))}</th><th>${esc(t('thGap'))}</th>
     <th>${esc(t('where'))}</th><th></th><th>${esc(t('inside'))}</th><th></th><th>${esc(t('thPub', {y: D.meta.latest_year}))}</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${esc(SECTION[r.nace] || r.nace)}</td><td>${num(r.share_F * 100)}%</td><td>${num(r.share_M * 100)}%</td>
+    rows.map(r => `<tr><td>${esc(section(r.nace) || r.nace)}</td><td>${num(r.share_F * 100)}%</td><td>${num(r.share_M * 100)}%</td>
       <td>${pct(r.gap)}</td><td>${pts(r.between)}</td><td class="contrib">${bar(r.between, 'var(--s2)')}</td>
       <td>${pts(r.within)}</td><td class="contrib">${bar(r.within, 'var(--s1)')}</td><td>${pct(latest[r.nace])}</td></tr>`).join('') +
     `</tbody></table>`;
@@ -467,7 +467,7 @@ function size() {
   });
   host.innerHTML = svg + '</svg>' + (() => {
     const s = SIZE[g];
-    if (!s) return `<p class="hint" style="margin-top:.6rem">${esc(t('szNone', {c: NAME[g]}))}</p>`;
+    if (!s) return `<p class="hint" style="margin-top:.6rem">${esc(t('szNone', {c: name(g)}))}</p>`;
     const get = b => (s.find(r => r.band === b) || {}).gap;
     return `<p style="margin:.7rem 0 0;font-size:.9rem">${t('szGap', {a: pct(get('250 or more')), b: pct(get('10 to 249'))})}</p>`;
   })();
@@ -477,14 +477,14 @@ function control() {
   const g = state.geo, rows = CONTROL[g] || [], host = document.getElementById('control');
   const pub = (rows.find(r => r.control === 'PUB') || {}).gap, prv = (rows.find(r => r.control === 'PRV') || {}).gap;
   document.getElementById('control-hint').textContent = t('ctHint', {y: D.meta.latest_year});
-  if (pub == null && prv == null) { host.innerHTML = `<p class="empty">${esc(t('ctNone', {c: NAME[g]}))}</p>`; }
+  if (pub == null && prv == null) { host.innerHTML = `<p class="empty">${esc(t('ctNone', {c: name(g)}))}</p>`; }
   else {
     const vals = [[t('pub'), pub, 'var(--s2)'], [t('prv'), prv, 'var(--s1)']].filter(v => v[1] != null);
     const m = niceMax(Math.max(5, ...vals.map(v => Math.abs(v[1]))));
     host.innerHTML = barRows(vals, -Math.min(0, ...vals.map(v => v[1])) > 0 ? -m : 0, m);
   }
   const a = AGE[g] || [], ah = document.getElementById('age');
-  if (!a.length) { ah.innerHTML = `<p class="empty">${esc(t('ageNone', {c: NAME[g]}))}</p>`; return; }
+  if (!a.length) { ah.innerHTML = `<p class="empty">${esc(t('ageNone', {c: name(g)}))}</p>`; return; }
   const vals = AGES.map(([k, l]) => [T.en[l] ? t(l) : l, (a.find(r => r.age === k) || {}).gap, 'var(--s1)']).filter(v => v[1] != null);
   const lo = Math.min(0, ...vals.map(v => v[1]));
   ah.innerHTML = `<div class="legend" style="margin-top:.4rem"><span>${esc(t('byAge'))}</span></div>` + barRows(vals, lo < 0 ? -niceMax(-lo) : 0, niceMax(Math.max(5, ...vals.map(v => v[1]))));
