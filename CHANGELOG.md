@@ -3,6 +3,13 @@
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time. The working
 paper is unchanged since version 1.0 ([doi:10.5281/zenodo.23645870](https://doi.org/10.5281/zenodo.23645870)).
 
+## December 2026: the explorer in Italian
+
+- **The explorer speaks English and Italian**, with the same language switch as the portfolio's other tools (the
+  choice is shared with them, and `?lang=it` opens it in Italian): every label, tooltip, country and NACE section,
+  numbers written the Italian way. The data and every figure are unchanged.
+- `tests/js/check_i18n.mjs`, run in CI, fails if a text, a country or a section lacks its translation.
+
 ## December 2026: the brief and the repository
 
 - **One-page brief** ([`brief.pdf`](https://d0m3n1c0x.github.io/where-pay-transparency-bites/brief.pdf)): for a

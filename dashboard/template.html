@@ -103,60 +103,67 @@ td.contrib{min-width:7rem}
 @media (max-width:640px){.ptp ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-color-scheme:dark){.ptp-h{color:#98989d}.ptp li a[aria-current]{border-color:#4da3ff;background:rgba(77,163,255,.14)}.ptp li a[aria-current] b{background:#4da3ff;border-color:#4da3ff;color:#00152b}}
 @media print{.ptp{display:none}}
+.topbar{display:flex; justify-content:flex-end; margin:0 0 12px}
+.lang{display:inline-flex; background:var(--line); border-radius:999px; padding:3px}
+.lang button{font:600 14px inherit; font-family:inherit; border:0; background:transparent; color:var(--secondary); min-height:36px; min-width:48px; border-radius:999px; padding:0 12px}
+.lang button:hover{color:var(--ink); border:0}
+.lang button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media print{.topbar{display:none}}
 </style></head><body>
 <div class="wrap">
-<nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span>Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/" aria-current="step"><b>1</b><span>What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><b>2</b><span>Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span>Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span>Report and explain</span></a></li></ol></nav>
+<div class="topbar"><div class="lang" role="group" aria-label="Language · Lingua"><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button></div></div>
+<nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span data-i18n="ptpTitle">Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/" data-i18n="ptpHow">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/" aria-current="step"><b>1</b><span data-i18n="ptp1">What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><b>2</b><span data-i18n="ptp2">Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span data-i18n="ptp3">Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span data-i18n="ptp4">Report and explain</span></a></li></ol></nav>
 <header class="masthead">
-  <div class="eyebrow">Directive (EU) 2023/970 · Eurostat Structure of Earnings Survey 2022 · gender pay gap 2010–<span id="latest-year"></span></div>
-  <h1>Where pay transparency bites: explorer</h1>
-  <p class="sub">The published gender pay gap, the gap inside sectors, and how much of each country's workforce reports every year from June 2027.
+  <div class="eyebrow"><span data-i18n="eyebrow">Directive (EU) 2023/970 · Eurostat Structure of Earnings Survey 2022 · gender pay gap 2010–</span><span id="latest-year"></span></div>
+  <h1 data-i18n="title">Where pay transparency bites: explorer</h1>
+  <p class="sub" data-i18n-html="sub">The published gender pay gap, the gap inside sectors, and how much of each country's workforce reports every year from June 2027.
   Read the <a href="../index.html">article</a> or the <a href="../paper.pdf">working paper</a>.
   Next, <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">measure your own gap</a>: the assessment sets it against these figures.</p>
 </header>
 
-<div class="controls" role="group" aria-label="Filters">
-  <div class="control"><label for="country">Country</label><select id="country"></select></div>
-  <button id="reset" type="button">Back to EU-27</button>
+<div class="controls" role="group" data-i18n-aria="filters" aria-label="Filters">
+  <div class="control"><label for="country" data-i18n="country">Country</label><select id="country"></select></div>
+  <button id="reset" type="button" data-i18n="reset">Back to EU-27</button>
 </div>
 
 <section class="tiles" id="tiles" aria-live="polite"></section>
 
 <div class="grid">
   <section class="panel">
-    <h2>Published gap and gap within sectors, 2022</h2>
-    <p class="hint">Click a country to select it. Sorted by the gap within the same sector.</p>
-    <div class="legend"><span><i class="key" style="background:var(--s2)"></i>Published gap</span><span><i class="key" style="background:var(--s1)"></i>Gap within the same sector</span></div>
+    <h2 data-i18n="dbTitle">Published gap and gap within sectors, 2022</h2>
+    <p class="hint" data-i18n="dbHint">Click a country to select it. Sorted by the gap within the same sector.</p>
+    <div class="legend"><span><i class="key" style="background:var(--s2)"></i><span data-i18n="published">Published gap</span></span><span><i class="key" style="background:var(--s1)"></i><span data-i18n="within">Gap within the same sector</span></span></div>
     <div class="rows" id="dumbbell"></div>
   </section>
   <div>
     <section class="panel" style="margin-bottom:1rem">
-      <h2>The published gap over time</h2>
-      <p class="hint">Hover to read each year.</p>
+      <h2 data-i18n="trTitle">The published gap over time</h2>
+      <p class="hint" data-i18n="trHint">Hover to read each year.</p>
       <div class="legend" id="trend-legend"></div>
       <div id="trend"></div>
     </section>
     <section class="panel">
-      <h2>Where it bites</h2>
-      <p class="hint">Gap within sectors (across) against the share of employees in enterprises of 250 or more (up). Lines mark the EU-27.</p>
+      <h2 data-i18n="scTitle">Where it bites</h2>
+      <p class="hint" data-i18n="scHint">Gap within sectors (across) against the share of employees in enterprises of 250 or more (up). Lines mark the EU-27.</p>
       <div id="scatter"></div>
     </section>
   </div>
 
   <section class="panel full">
     <h2 id="sectors-title">Inside the country: sectors</h2>
-    <p class="hint">Contribution of each sector to the 2022 gap, in points. "Where" is the effect of women and men working in different sectors; "within" is the pay difference inside the sector.</p>
-    <div class="legend"><span><i class="key bar" style="background:var(--s2)"></i>Where they work</span><span><i class="key bar" style="background:var(--s1)"></i>Within the sector</span></div>
+    <p class="hint" data-i18n="seHint">Contribution of each sector to the 2022 gap, in points. "Where" is the effect of women and men working in different sectors; "within" is the pay difference inside the sector.</p>
+    <div class="legend"><span><i class="key bar" style="background:var(--s2)"></i><span data-i18n="where">Where they work</span></span><span><i class="key bar" style="background:var(--s1)"></i><span data-i18n="inside">Within the sector</span></span></div>
     <div class="table-wrap" id="sectors"></div>
   </section>
 
   <section class="panel">
-    <h2>Who reports every year</h2>
-    <p class="hint">Employees in enterprises with 10 or more staff, by enterprise size, 2022.</p>
-    <div class="legend"><span><i class="key bar" style="background:var(--o1)"></i>10–49</span><span><i class="key bar" style="background:var(--o2)"></i>50–249</span><span><i class="key bar" style="background:var(--o3)"></i>250 or more (annual reports)</span></div>
+    <h2 data-i18n="szTitle">Who reports every year</h2>
+    <p class="hint" data-i18n="szHint">Employees in enterprises with 10 or more staff, by enterprise size, 2022.</p>
+    <div class="legend"><span><i class="key bar" style="background:var(--o1)"></i>10–49</span><span><i class="key bar" style="background:var(--o2)"></i>50–249</span><span><i class="key bar" style="background:var(--o3)"></i><span data-i18n="sz250">250 or more (annual reports)</span></span></div>
     <div id="size"></div>
   </section>
   <section class="panel">
-    <h2>Public and private, and by age</h2>
+    <h2 data-i18n="ctTitle">Public and private, and by age</h2>
     <p class="hint" id="control-hint"></p>
     <div id="control"></div>
     <div id="age" style="margin-top:.8rem"></div>
@@ -164,8 +171,8 @@ td.contrib{min-width:7rem}
 </div>
 
 <footer class="foot">
-  <p><strong>Method.</strong> The 2022 gap in mean hourly earnings is split over 17 NACE sections with symmetric weights, so the two parts add up to the gap. Sector cells rebuild every published national gap to within 0.5 points; the EU figure is the employee-weighted mean of the national ones, as Eurostat compiles it. Enterprises with 10+ employees, sections B–S excluding O.</p>
-  <p>Data: Eurostat, retrieved <span id="retrieved"></span>. Code and data: <a href="https://github.com/D0M3N1C0X/where-pay-transparency-bites">github.com/D0M3N1C0X/where-pay-transparency-bites</a>. By Domenico Perroni.</p>
+  <p data-i18n-html="method"><strong>Method.</strong> The 2022 gap in mean hourly earnings is split over 17 NACE sections with symmetric weights, so the two parts add up to the gap. Sector cells rebuild every published national gap to within 0.5 points; the EU figure is the employee-weighted mean of the national ones, as Eurostat compiles it. Enterprises with 10+ employees, sections B–S excluding O.</p>
+  <p><span data-i18n="dataFrom">Data: Eurostat, retrieved</span> <span id="retrieved"></span>. <span data-i18n="code">Code and data:</span> <a href="https://github.com/D0M3N1C0X/where-pay-transparency-bites">github.com/D0M3N1C0X/where-pay-transparency-bites</a>. <span data-i18n="by">By Domenico Perroni.</span></p>
 </footer>
 </div>
 <div class="tooltip" id="tooltip" role="status"></div>
@@ -173,17 +180,95 @@ td.contrib{min-width:7rem}
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
+// English and Italian, the choice shared with the portfolio's other tools (same storage key) and ?lang=it|en.
+const T = {
+  en: {
+    ptpTitle: 'Pay transparency, step by step', ptpHow: 'how the steps fit', ptp1: 'What to expect', ptp2: 'Measure your gap', ptp3: 'Set fair ranges', ptp4: 'Report and explain',
+    eyebrow: 'Directive (EU) 2023/970 · Eurostat Structure of Earnings Survey 2022 · gender pay gap 2010–',
+    title: 'Where pay transparency bites: explorer',
+    sub: 'The published gender pay gap, the gap inside sectors, and how much of each country\'s workforce reports every year from June 2027. Read the <a href="../index.html">article</a> or the <a href="../paper.pdf">working paper</a>. Next, <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">measure your own gap</a>: the assessment sets it against these figures.',
+    filters: 'Filters', country: 'Country', reset: 'Back to EU-27',
+    dbTitle: 'Published gap and gap within sectors, 2022', dbHint: 'Click a country to select it. Sorted by the gap within the same sector.',
+    published: 'Published gap', within: 'Gap within the same sector',
+    trTitle: 'The published gap over time', trHint: 'Hover to read each year.',
+    scTitle: 'Where it bites', scHint: 'Gap within sectors (across) against the share of employees in enterprises of 250 or more (up). Lines mark the EU-27.',
+    seHint: 'Contribution of each sector to the 2022 gap, in points. "Where" is the effect of women and men working in different sectors; "within" is the pay difference inside the sector.',
+    where: 'Where they work', inside: 'Within the sector',
+    szTitle: 'Who reports every year', szHint: 'Employees in enterprises with 10 or more staff, by enterprise size, 2022.', sz250: '250 or more (annual reports)',
+    ctTitle: 'Public and private, and by age',
+    method: '<strong>Method.</strong> The 2022 gap in mean hourly earnings is split over 17 NACE sections with symmetric weights, so the two parts add up to the gap. Sector cells rebuild every published national gap to within 0.5 points; the EU figure is the employee-weighted mean of the national ones, as Eurostat compiles it. Enterprises with 10+ employees, sections B–S excluding O.',
+    dataFrom: 'Data: Eurostat, retrieved', code: 'Code and data:', by: 'By Domenico Perroni.',
+    pts: '{v} pts', since2010: '{v} since 2010', pubGap: 'Published gap, {y}', against: '{v} against the published gap',
+    emp250: 'Employees in enterprises of 250+', reportFrom: 'report every year from June 2027',
+    tipDb: '{c}\nPublished gap 2022: {o}\nWithin the same sector: {w}\nWhere women and men work: {b}',
+    trAria: 'Published gender pay gap by year', scAria: 'Gap within sectors against share of employees in large enterprises', eu27: 'EU-27',
+    tipSc: '{c}\nGap within sectors: {w}\nEmployees in 250+: {s}',
+    seA: 'Inside a country: sectors', seC: 'Inside {c}: sectors', seEmpty: 'Choose a country to see how each sector contributes to its gap.',
+    thSector: 'Sector', thWomen: 'Women employed here', thMen: 'Men employed here', thGap: 'Gap in the sector, 2022', thPub: 'Published gap, {y}',
+    noData: 'No data.', szAria: 'Employees by enterprise size', szTip: '{b} employees: {v}', sz250b: '250 or more',
+    szNone: 'Eurostat does not publish complete earnings by enterprise size for {c}.',
+    szGap: 'Gap in enterprises of 250 or more: <strong>{a}</strong>; in enterprises of 10 to 249: <strong>{b}</strong>.',
+    ctHint: 'Published gap, {y}.', ctNone: '{c} does not publish the gap by economic control.',
+    pub: 'Public control', prv: 'Private control', ageNone: 'No breakdown by age for {c}.', byAge: 'By age group', under25: 'Under 25', barAria: 'Gap by group',
+  },
+  it: {
+    ptpTitle: 'Trasparenza retributiva, passo per passo', ptpHow: 'come si legano i passi', ptp1: 'Cosa aspettarsi', ptp2: 'Misura il tuo divario', ptp3: 'Fissa fasce eque', ptp4: 'Comunica e spiega',
+    eyebrow: 'Direttiva (UE) 2023/970 · Indagine Eurostat sulla struttura delle retribuzioni 2022 · divario retributivo di genere 2010–',
+    title: 'Dove morde la trasparenza retributiva: esplora i dati',
+    sub: 'Il divario retributivo di genere pubblicato, il divario dentro i settori e quanta parte dei lavoratori di ogni paese è coperta dalla relazione annuale da giugno 2027. Leggi l\'<a href="../index.html">articolo</a> o il <a href="../paper.pdf">working paper</a> (in inglese). Poi <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">misura il tuo divario</a>: la verifica lo confronta con questi dati.',
+    filters: 'Filtri', country: 'Paese', reset: 'Torna a UE-27',
+    dbTitle: 'Divario pubblicato e divario dentro i settori, 2022', dbHint: 'Fai clic su un paese per sceglierlo. Ordinati per divario dentro lo stesso settore.',
+    published: 'Divario pubblicato', within: 'Divario dentro lo stesso settore',
+    trTitle: 'Il divario pubblicato nel tempo', trHint: 'Passa sopra il grafico per leggere ogni anno.',
+    scTitle: 'Dove morde', scHint: 'Divario dentro i settori (in orizzontale) contro la quota di dipendenti in imprese con 250 o più addetti (in verticale). Le linee segnano la UE-27.',
+    seHint: 'Contributo di ogni settore al divario 2022, in punti. "Dove" è l\'effetto di donne e uomini che lavorano in settori diversi; "dentro" è la differenza di paga all\'interno del settore.',
+    where: 'Dove lavorano', inside: 'Dentro il settore',
+    szTitle: 'Chi fa la relazione ogni anno', szHint: 'Dipendenti di imprese con 10 o più addetti, per dimensione d\'impresa, 2022.', sz250: '250 o più (relazione annuale)',
+    ctTitle: 'Pubblico e privato, e per età',
+    method: '<strong>Metodo.</strong> Il divario 2022 nella retribuzione oraria media è scomposto sulle 17 sezioni NACE con pesi simmetrici, così le due parti sommano al divario. Le celle per settore ricostruiscono ogni divario nazionale pubblicato entro 0,5 punti; il dato UE è la media dei nazionali pesata per i dipendenti, come la calcola Eurostat. Imprese con 10 o più dipendenti, sezioni B–S esclusa la O.',
+    dataFrom: 'Dati: Eurostat, scaricati il', code: 'Codice e dati:', by: 'Di Domenico Perroni.',
+    pts: '{v} pt', since2010: '{v} dal 2010', pubGap: 'Divario pubblicato, {y}', against: '{v} rispetto al divario pubblicato',
+    emp250: 'Dipendenti in imprese con 250+', reportFrom: 'relazione ogni anno da giugno 2027',
+    tipDb: '{c}\nDivario pubblicato 2022: {o}\nDentro lo stesso settore: {w}\nDove lavorano donne e uomini: {b}',
+    trAria: 'Divario retributivo di genere pubblicato per anno', scAria: 'Divario dentro i settori contro quota di dipendenti nelle grandi imprese', eu27: 'UE-27',
+    tipSc: '{c}\nDivario dentro i settori: {w}\nDipendenti in imprese 250+: {s}',
+    seA: 'Dentro un paese: i settori', seC: 'Dentro {c}: i settori', seEmpty: 'Scegli un paese per vedere quanto ogni settore pesa sul suo divario.',
+    thSector: 'Settore', thWomen: 'Donne occupate qui', thMen: 'Uomini occupati qui', thGap: 'Divario nel settore, 2022', thPub: 'Divario pubblicato, {y}',
+    noData: 'Nessun dato.', szAria: 'Dipendenti per dimensione d\'impresa', szTip: '{b} addetti: {v}', sz250b: '250 o più',
+    szNone: 'Eurostat non pubblica retribuzioni complete per dimensione d\'impresa per: {c}.',
+    szGap: 'Divario nelle imprese con 250 o più addetti: <strong>{a}</strong>; in quelle da 10 a 249: <strong>{b}</strong>.',
+    ctHint: 'Divario pubblicato, {y}.', ctNone: 'Per {c} il divario per controllo economico non è pubblicato.',
+    pub: 'Controllo pubblico', prv: 'Controllo privato', ageNone: 'Nessuna scomposizione per età per {c}.', byAge: 'Per classe d\'età', under25: 'Meno di 25', barAria: 'Divario per gruppo',
+  },
+};
+const IT_COUNTRY = {BE: 'Belgio', BG: 'Bulgaria', CZ: 'Cechia', DK: 'Danimarca', DE: 'Germania', EE: 'Estonia', IE: 'Irlanda', EL: 'Grecia',
+  ES: 'Spagna', FR: 'Francia', HR: 'Croazia', IT: 'Italia', CY: 'Cipro', LV: 'Lettonia', LT: 'Lituania', LU: 'Lussemburgo', HU: 'Ungheria',
+  MT: 'Malta', NL: 'Paesi Bassi', AT: 'Austria', PL: 'Polonia', PT: 'Portogallo', RO: 'Romania', SI: 'Slovenia', SK: 'Slovacchia',
+  FI: 'Finlandia', SE: 'Svezia', EU27_2020: 'UE-27'};
+const IT_SECTION = {B: 'Estrazione di minerali', C: 'Attività manifatturiere', D: 'Fornitura di energia elettrica, gas, vapore e aria condizionata',
+  E: 'Fornitura di acqua; reti fognarie, gestione dei rifiuti e risanamento', F: 'Costruzioni', G: 'Commercio all\'ingrosso e al dettaglio; riparazione di autoveicoli e motocicli',
+  H: 'Trasporto e magazzinaggio', I: 'Attività dei servizi di alloggio e ristorazione', J: 'Servizi di informazione e comunicazione',
+  K: 'Attività finanziarie e assicurative', L: 'Attività immobiliari', M: 'Attività professionali, scientifiche e tecniche',
+  N: 'Noleggio, agenzie di viaggio, servizi di supporto alle imprese', P: 'Istruzione', Q: 'Sanità e assistenza sociale',
+  R: 'Attività artistiche, sportive, di intrattenimento e divertimento', S: 'Altre attività di servizi'};
+const LANG_KEY = 'strumenti.lingua';
+let lang = 'en';
+try { lang = [new URLSearchParams(location.search).get('lang'), localStorage.getItem(LANG_KEY)].find(l => l && T[l]) || 'en'; } catch (e) {}
+const t = (k, v = {}) => String((T[lang] && T[lang][k]) ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => (n in v ? v[n] : `{${n}}`));
 const EU = 'EU27_2020';
-const NAME = Object.fromEntries(D.countries.map(c => [c.geo, c.name]));
-const SECTION = Object.fromEntries(D.sections.map(s => [s.code, s.name]));
+const NAME_EN = Object.fromEntries(D.countries.map(c => [c.geo, c.name]));
+const name = geo => (lang === 'it' && IT_COUNTRY[geo]) || NAME_EN[geo];
+const SECTION_EN = Object.fromEntries(D.sections.map(s => [s.code, s.name]));
+const section = code => (lang === 'it' && IT_SECTION[code]) || SECTION_EN[code];
 const index = (arr, key = 'geo') => arr.reduce((m, r) => ((m[r[key]] = m[r[key]] || []).push(r), m), {});
 const DEC = Object.fromEntries(D.decomposition.map(r => [r.geo, r]));
 const EXP = Object.fromEntries(D.exposure.map(r => [r.geo, r]));
 const SERIES = index(D.series), SECTORS = index(D.sectors), LATEST = index(D.sector_latest);
 const SIZE = index(D.size_gap), CONTROL = index(D.control), AGE = index(D.age);
-const AGES = [['Y_LT25', 'Under 25'], ['Y25-34', '25–34'], ['Y35-44', '35–44'], ['Y45-54', '45–54'], ['Y55-64', '55–64'], ['Y_GE65', '65+']];
-const pct = (x, d = 1) => (x == null ? '–' : `${x.toFixed(d)}%`);
-const pts = x => `${x > 0 ? '+' : ''}${x.toFixed(1)} pts`;
+const AGES = [['Y_LT25', 'under25'], ['Y25-34', '25–34'], ['Y35-44', '35–44'], ['Y45-54', '45–54'], ['Y55-64', '55–64'], ['Y_GE65', '65+']];
+const num = (x, d = 1) => x.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 1) => (x == null ? '–' : `${num(x, d)}%`);
+const pts = x => t('pts', {v: `${x > 0 ? '+' : ''}${num(x, 1)}`});
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const state = {geo: EU};
 
@@ -192,20 +277,24 @@ document.getElementById('retrieved').textContent = [].concat(D.meta.retrieved).j
 
 // ---- controls -------------------------------------------------------------------------------
 const select = document.getElementById('country');
-const order = D.countries.slice().sort((a, b) => (a.geo === EU ? -1 : b.geo === EU ? 1 : a.name.localeCompare(b.name)));
-select.innerHTML = order.map(c => `<option value="${c.geo}">${esc(c.name)}</option>`).join('');
+const fillSelect = () => { select.innerHTML = D.countries.slice().sort((a, b) => (a.geo === EU ? -1 : b.geo === EU ? 1 : name(a.geo).localeCompare(name(b.geo), lang))).map(c => `<option value="${esc(c.geo)}">${esc(name(c.geo))}</option>`).join(''); select.value = state.geo; };
+fillSelect();
+// Whatever the page reads back (a click, the menu, the address) is only used to find a country in the data, so what
+// is drawn and stored always comes from the data itself.
 function choose(geo) {
-  state.geo = geo;
-  select.value = geo;
-  try { history.replaceState(null, '', `#${geo}`); } catch (e) {}
+  const c = D.countries.find(c => c.geo === geo);
+  if (!c) return;
+  state.geo = c.geo;
+  select.value = c.geo;
+  try { history.replaceState(null, '', `#${c.geo}`); } catch (e) {}
   render();
 }
 select.addEventListener('change', () => choose(select.value));
 document.getElementById('reset').addEventListener('click', () => choose(EU));
 // Only a country code the page knows is accepted (own keys only, so "#constructor" is not one).
 const fromHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
-const known = geo => Object.prototype.hasOwnProperty.call(NAME, geo);
-if (known(fromHash())) state.geo = fromHash();
+const known = geo => Object.prototype.hasOwnProperty.call(NAME_EN, geo);
+if (known(fromHash())) state.geo = D.countries.find(c => c.geo === fromHash()).geo;
 window.addEventListener('hashchange', () => { if (known(fromHash()) && fromHash() !== state.geo) choose(fromHash()); });
 
 // ---- tooltip --------------------------------------------------------------------------------
@@ -232,12 +321,12 @@ function tiles() {
   const g = state.geo, dec = DEC[g], exp = EXP[g];
   const series = (SERIES[g] || []).slice().sort((a, b) => a.year - b.year);
   const last = series[series.length - 1], first = series.find(r => r.year === 2010);
-  const change = last && first ? `${(last.gap - first.gap) > 0 ? '+' : ''}${(last.gap - first.gap).toFixed(1)} pts since 2010` : '';
+  const change = last && first ? t('since2010', {v: pts(last.gap - first.gap)}) : '';
   const tilesHtml = [
-    ['Published gap, 2022', pct(dec && dec.official), NAME[g]],
-    ['Gap within the same sector', pct(dec && dec.within), dec ? `${pts(dec.within - dec.official)} against the published gap` : ''],
-    ['Employees in enterprises of 250+', exp ? `${(exp.share_250 * 100).toFixed(0)}%` : '–', 'report every year from June 2027'],
-    [`Published gap, ${last ? last.year : ''}`, pct(last && last.gap), change],
+    [t('pubGap', {y: 2022}), pct(dec && dec.official), name(g)],
+    [t('within'), pct(dec && dec.within), dec ? t('against', {v: pts(dec.within - dec.official)}) : ''],
+    [t('emp250'), exp ? `${num(exp.share_250 * 100, 0)}%` : '–', t('reportFrom')],
+    [t('pubGap', {y: last ? last.year : ''}), pct(last && last.gap), change],
   ];
   document.getElementById('tiles').innerHTML = tilesHtml.map(([l, v, n]) =>
     `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="note">${esc(n)}</div></div>`).join('');
@@ -252,9 +341,9 @@ function dumbbell() {
   document.getElementById('dumbbell').innerHTML = rows.map(r => {
     const sel = r.geo === state.geo;
     const a = x(r.official), b = x(r.within);
-    const t = `${NAME[r.geo]}\nPublished gap 2022: ${pct(r.official)}\nWithin the same sector: ${pct(r.within)}\nWhere women and men work: ${pts(r.between)}`;
-    return `<div class="row${sel ? ' sel' : ''}" role="button" tabindex="0" data-geo="${r.geo}" data-tip="${esc(t)}">
-      <span class="name">${esc(NAME[r.geo])}</span>
+    const tip = t('tipDb', {c: name(r.geo), o: pct(r.official), w: pct(r.within), b: pts(r.between)});
+    return `<div class="row${sel ? ' sel' : ''}" role="button" tabindex="0" data-geo="${esc(r.geo)}" data-tip="${esc(tip)}">
+      <span class="name">${esc(name(r.geo))}</span>
       <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
         <line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" class="base-line"/>
         <line x1="${a}" x2="${b}" y1="${H / 2}" y2="${H / 2}" stroke="var(--context)" stroke-width="2"/>
@@ -276,7 +365,7 @@ function trend() {
   const lines = [[g, 'var(--s1)']];
   if (g !== EU) lines.push([EU, 'var(--s2)']);
   document.getElementById('trend-legend').innerHTML = lines.map(([geo, c]) =>
-    `<span><i class="key" style="background:${c}"></i>${esc(NAME[geo])}</span>`).join('');
+    `<span><i class="key" style="background:${c}"></i>${esc(name(geo))}</span>`).join('');
   const data = lines.map(([geo, c]) => ({geo, c, pts: (SERIES[geo] || []).filter(r => r.year >= 2010).sort((a, b) => a.year - b.year)}));
   const years = [...new Set(data.flatMap(d => d.pts.map(p => p.year)))].sort();
   const all = data.flatMap(d => d.pts.map(p => p.gap));
@@ -284,7 +373,7 @@ function trend() {
   const W = 560, H = 230, L = 36, R = 44, T = 10, B = 26;
   const x = scale(years[0], years[years.length - 1], L, W - R), y = scale(lo, hi, H - B, T);
   const ticks = []; for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) ticks.push(v);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Published gender pay gap by year">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('trAria'))}">`;
   svg += ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid-line"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="axis">${v}%</text>`).join('');
   svg += years.filter(v => v % 2 === 0).map(v => `<text x="${x(v)}" y="${H - 8}" text-anchor="middle" class="axis">${v}</text>`).join('');
   data.forEach(d => {
@@ -303,7 +392,7 @@ function trend() {
     const box = rect.getBoundingClientRect();
     const yr = Math.round(years[0] + (ev.clientX - box.left) / box.width * (years[years.length - 1] - years[0]));
     cross.setAttribute('x1', x(yr)); cross.setAttribute('x2', x(yr)); cross.setAttribute('visibility', 'visible');
-    const text = [String(yr)].concat(data.map(d => { const p = d.pts.find(q => q.year === yr); return `${NAME[d.geo]}: ${pct(p && p.gap)}`; }));
+    const text = [String(yr)].concat(data.map(d => { const p = d.pts.find(q => q.year === yr); return `${name(d.geo)}: ${pct(p && p.gap)}`; }));
     showTip(text.join('\n'), ev.clientX, ev.clientY);
   });
   rect.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.opacity = 0; });
@@ -317,22 +406,22 @@ function scatter() {
   const xs = pts.map(p => p.within), ys = pts.map(p => p.share);
   const x = scale(Math.floor(Math.min(...xs)) - 1, Math.ceil(Math.max(...xs)) + 1, L, W - R);
   const y = scale(Math.floor(Math.min(...ys) / 5) * 5, Math.ceil(Math.max(...ys) / 5) * 5, H - B, T);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gap within sectors against share of employees in large enterprises">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('scAria'))}">`;
   for (let v = Math.floor(Math.min(...ys) / 5) * 5; v <= Math.ceil(Math.max(...ys) / 5) * 5; v += 10)
     svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid-line"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="axis">${v}%</text>`;
   for (let v = 5; v <= Math.max(...xs) + 1; v += 5)
     svg += `<text x="${x(v)}" y="${H - 10}" text-anchor="middle" class="axis">${v}%</text>`;
   svg += `<line x1="${x(eu.within)}" x2="${x(eu.within)}" y1="${T}" y2="${H - B}" class="base-line"/>`;
   svg += `<line x1="${L}" x2="${W - R}" y1="${y(eu.share)}" y2="${y(eu.share)}" class="base-line"/>`;
-  svg += `<text x="${x(eu.within) + 4}" y="${T + 10}" class="axis">EU-27</text>`;
+  svg += `<text x="${x(eu.within) + 4}" y="${T + 10}" class="axis">${esc(t('eu27'))}</text>`;
   const sorted = pts.slice().sort((a, b) => (a.geo === state.geo) - (b.geo === state.geo));
   svg += sorted.map(p => {
     const sel = p.geo === state.geo;
-    const t = `${NAME[p.geo]}\nGap within sectors: ${pct(p.within)}\nEmployees in 250+: ${p.share.toFixed(0)}%`;
-    return `<g data-tip="${esc(t)}" data-geo="${p.geo}" style="cursor:pointer">
+    const tip = t('tipSc', {c: name(p.geo), w: pct(p.within), s: `${num(p.share, 0)}%`});
+    return `<g data-tip="${esc(tip)}" data-geo="${esc(p.geo)}" style="cursor:pointer">
       <circle cx="${x(p.within)}" cy="${y(p.share)}" r="11" fill="transparent"/>
       <circle cx="${x(p.within)}" cy="${y(p.share)}" r="${sel ? 6.5 : 4.5}" fill="${sel ? 'var(--s1)' : 'var(--context)'}" stroke="var(--surface)" stroke-width="2"/>
-      ${sel ? `<text x="${x(p.within) + 10}" y="${y(p.share) + 4}" class="lbl sel">${esc(NAME[p.geo])}</text>` : ''}</g>`;
+      ${sel ? `<text x="${x(p.within) + 10}" y="${y(p.share) + 4}" class="lbl sel">${esc(name(p.geo))}</text>` : ''}</g>`;
   }).join('');
   svg += '</svg>';
   const host = document.getElementById('scatter');
@@ -343,10 +432,10 @@ function scatter() {
 // ---- sectors --------------------------------------------------------------------------------
 function sectors() {
   const g = state.geo;
-  document.getElementById('sectors-title').textContent = g === EU ? 'Inside a country: sectors' : `Inside ${NAME[g]}: sectors`;
+  document.getElementById('sectors-title').textContent = g === EU ? t('seA') : t('seC', {c: name(g)});
   const host = document.getElementById('sectors');
   const rows = (SECTORS[g] || []).slice().sort((a, b) => b.within - a.within);
-  if (!rows.length) { host.innerHTML = '<p class="empty">Choose a country to see how each sector contributes to its gap.</p>'; return; }
+  if (!rows.length) { host.innerHTML = `<p class="empty">${esc(t('seEmpty'))}</p>`; return; }
   const latest = Object.fromEntries((LATEST[g] || []).map(r => [r.nace, r.gap]));
   const m = Math.max(1, ...rows.flatMap(r => [Math.abs(r.between), Math.abs(r.within)]));
   const bar = (v, c) => {
@@ -355,9 +444,9 @@ function sectors() {
       <line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" class="base-line"/>
       <rect x="${a}" y="2" width="${Math.max(w, .5)}" height="${H - 4}" rx="2" fill="${c}"/></svg>`;
   };
-  host.innerHTML = `<table><thead><tr><th>Sector</th><th>Women employed here</th><th>Men employed here</th><th>Gap in the sector, 2022</th>
-    <th>Where they work</th><th></th><th>Within the sector</th><th></th><th>Published gap, ${D.meta.latest_year}</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${esc(SECTION[r.nace] || r.nace)}</td><td>${(r.share_F * 100).toFixed(1)}%</td><td>${(r.share_M * 100).toFixed(1)}%</td>
+  host.innerHTML = `<table><thead><tr><th>${esc(t('thSector'))}</th><th>${esc(t('thWomen'))}</th><th>${esc(t('thMen'))}</th><th>${esc(t('thGap'))}</th>
+    <th>${esc(t('where'))}</th><th></th><th>${esc(t('inside'))}</th><th></th><th>${esc(t('thPub', {y: D.meta.latest_year}))}</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(section(r.nace) || r.nace)}</td><td>${num(r.share_F * 100)}%</td><td>${num(r.share_M * 100)}%</td>
       <td>${pct(r.gap)}</td><td>${pts(r.between)}</td><td class="contrib">${bar(r.between, 'var(--s2)')}</td>
       <td>${pts(r.within)}</td><td class="contrib">${bar(r.within, 'var(--s1)')}</td><td>${pct(latest[r.nace])}</td></tr>`).join('') +
     `</tbody></table>`;
@@ -366,44 +455,44 @@ function sectors() {
 // ---- size, control, age ---------------------------------------------------------------------
 function size() {
   const g = state.geo, e = EXP[g], host = document.getElementById('size');
-  if (!e) { host.innerHTML = '<p class="empty">No data.</p>'; return; }
-  const parts = [['10–49', e.share_10_49, 'var(--o1)'], ['50–249', e.share_50_249, 'var(--o2)'], ['250 or more', e.share_250, 'var(--o3)']];
+  if (!e) { host.innerHTML = `<p class="empty">${esc(t('noData'))}</p>`; return; }
+  const parts = [['10–49', e.share_10_49, 'var(--o1)'], ['50–249', e.share_50_249, 'var(--o2)'], [t('sz250b'), e.share_250, 'var(--o3)']];
   const W = 500, H = 34; let x0 = 0;
-  let svg = `<svg viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="Employees by enterprise size">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="${esc(t('szAria'))}">`;
   parts.forEach(([l, v, c], i) => {
     const w = v * W - (i < parts.length - 1 ? 2 : 0);
-    svg += `<rect x="${x0}" y="0" width="${w}" height="${H}" rx="3" fill="${c}" data-tip="${esc(`${l} employees: ${(v * 100).toFixed(1)}%`)}"/>`;
-    svg += `<text x="${x0 + (v * W) / 2}" y="${H + 16}" text-anchor="middle" class="val">${(v * 100).toFixed(0)}%</text>`;
+    svg += `<rect x="${x0}" y="0" width="${w}" height="${H}" rx="3" fill="${c}" data-tip="${esc(t('szTip', {b: l, v: `${num(v * 100)}%`}))}"/>`;
+    svg += `<text x="${x0 + (v * W) / 2}" y="${H + 16}" text-anchor="middle" class="val">${num(v * 100, 0)}%</text>`;
     x0 += v * W;
   });
   host.innerHTML = svg + '</svg>' + (() => {
     const s = SIZE[g];
-    if (!s) return `<p class="hint" style="margin-top:.6rem">Eurostat does not publish complete earnings by enterprise size for ${esc(NAME[g])}.</p>`;
+    if (!s) return `<p class="hint" style="margin-top:.6rem">${esc(t('szNone', {c: name(g)}))}</p>`;
     const get = b => (s.find(r => r.band === b) || {}).gap;
-    return `<p style="margin:.7rem 0 0;font-size:.9rem">Gap in enterprises of 250 or more: <strong>${pct(get('250 or more'))}</strong>; in enterprises of 10 to 249: <strong>${pct(get('10 to 249'))}</strong>.</p>`;
+    return `<p style="margin:.7rem 0 0;font-size:.9rem">${t('szGap', {a: pct(get('250 or more')), b: pct(get('10 to 249'))})}</p>`;
   })();
 }
 
 function control() {
   const g = state.geo, rows = CONTROL[g] || [], host = document.getElementById('control');
   const pub = (rows.find(r => r.control === 'PUB') || {}).gap, prv = (rows.find(r => r.control === 'PRV') || {}).gap;
-  document.getElementById('control-hint').textContent = `Published gap, ${D.meta.latest_year}.`;
-  if (pub == null && prv == null) { host.innerHTML = `<p class="empty">${esc(NAME[g])} does not publish the gap by economic control.</p>`; }
+  document.getElementById('control-hint').textContent = t('ctHint', {y: D.meta.latest_year});
+  if (pub == null && prv == null) { host.innerHTML = `<p class="empty">${esc(t('ctNone', {c: name(g)}))}</p>`; }
   else {
-    const vals = [['Public control', pub, 'var(--s2)'], ['Private control', prv, 'var(--s1)']].filter(v => v[1] != null);
+    const vals = [[t('pub'), pub, 'var(--s2)'], [t('prv'), prv, 'var(--s1)']].filter(v => v[1] != null);
     const m = niceMax(Math.max(5, ...vals.map(v => Math.abs(v[1]))));
     host.innerHTML = barRows(vals, -Math.min(0, ...vals.map(v => v[1])) > 0 ? -m : 0, m);
   }
   const a = AGE[g] || [], ah = document.getElementById('age');
-  if (!a.length) { ah.innerHTML = `<p class="empty">No breakdown by age for ${esc(NAME[g])}.</p>`; return; }
-  const vals = AGES.map(([k, l]) => [l, (a.find(r => r.age === k) || {}).gap, 'var(--s1)']).filter(v => v[1] != null);
+  if (!a.length) { ah.innerHTML = `<p class="empty">${esc(t('ageNone', {c: name(g)}))}</p>`; return; }
+  const vals = AGES.map(([k, l]) => [T.en[l] ? t(l) : l, (a.find(r => r.age === k) || {}).gap, 'var(--s1)']).filter(v => v[1] != null);
   const lo = Math.min(0, ...vals.map(v => v[1]));
-  ah.innerHTML = `<div class="legend" style="margin-top:.4rem"><span>By age group</span></div>` + barRows(vals, lo < 0 ? -niceMax(-lo) : 0, niceMax(Math.max(5, ...vals.map(v => v[1]))));
+  ah.innerHTML = `<div class="legend" style="margin-top:.4rem"><span>${esc(t('byAge'))}</span></div>` + barRows(vals, lo < 0 ? -niceMax(-lo) : 0, niceMax(Math.max(5, ...vals.map(v => v[1]))));
 }
 
 function barRows(vals, lo, hi) {
   const W = 500, rowH = 24, L = 110, R = 50, x = scale(lo, hi, L, W - R);
-  let svg = `<svg viewBox="0 0 ${W} ${vals.length * rowH + 4}" role="img" aria-label="Gap by group">`;
+  let svg = `<svg viewBox="0 0 ${W} ${vals.length * rowH + 4}" role="img" aria-label="${esc(t('barAria'))}">`;
   svg += `<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${vals.length * rowH}" class="base-line"/>`;
   vals.forEach(([l, v, c], i) => {
     const yy = i * rowH + 4, a = Math.min(x(0), x(v)), w = Math.abs(x(v) - x(0));
@@ -414,6 +503,20 @@ function barRows(vals, lo, hi) {
   return svg + '</svg>';
 }
 
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyStatic(); fillSelect(); render();
+}));
+applyStatic();
 function render() { tiles(); dumbbell(); trend(); scatter(); sectors(); size(); control(); }
 select.value = state.geo;
 render();
