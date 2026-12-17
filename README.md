@@ -35,7 +35,7 @@ For an HR or reward team, it means the first report will look worse than the nat
 
 | | |
 |---|---|
-| **The published EU gap was 12.2% in 2022; inside the same sector it was 14.6%.** Women are over-represented in sectors that pay above average, such as education and health, which lowers the national figure. | **The lowest headlines hide the most.** Italy publishes 3.8% and has 14.4% within sectors; Poland 7.8% against 14.5%; Romania 1.5% against 8.7%. |
+| **The published EU gap was 12.2% in 2022; inside the same sector it was 14.6%.** Women are over-represented in sectors that pay above average, such as education and health, which lowers the national figure. Where few women work, those who do also tend to be the better paid (Olivetti and Petrongolo, 2008, cited in the [working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf)); the split cannot tell the two apart, and both mean the national figure understates what employers will find. | **The lowest headlines hide the most.** Italy publishes 3.8% and has 14.4% within sectors; Poland 7.8% against 14.5%; Romania 1.5% against 8.7%. |
 | **Half of the workforce is in the first wave.** 51% of employees in enterprises with 10+ staff work for one with 250 or more, which report every year from 7 June 2027. | **The gap is wider where reporting is annual.** In all 6 countries with complete earnings by enterprise size, the gap is larger in enterprises of 250+: 14.0% against 0.8% in Poland. |
 
 <img alt="The published gap understates the gap inside sectors" src="figures/01_hidden_gap.svg" width="100%">
