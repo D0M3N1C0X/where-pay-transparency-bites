@@ -22,6 +22,10 @@
 
 <p align="center"><sub><b>Step 1 of 4</b> in <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">pay transparency, from the data to the report</a>: <b>what to expect</b> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">measure your gap</a> (it sets an employer's figure against this project's) → <a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/">set fair ranges</a> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report">report and explain</a>.</sub></p>
 
+<!-- portfolio-status:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+> **Status: public-data study.** Real Eurostat data; the sector cells rebuild the published gap within 0.5 points in all 27 countries. The method has had no outside review. Last checked: 21 December 2026.
+<!-- portfolio-status:end -->
+
 ## Why this matters
 
 From June 2027, every EU employer with 250 or more workers must report its gender pay gap every year (employers with
