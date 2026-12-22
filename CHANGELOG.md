@@ -5,6 +5,7 @@ paper is unchanged since version 1.0 ([doi:10.5281/zenodo.23645870](https://doi.
 
 ## 21 December 2026: open to contributions
 
+- **On a phone**: a long address made the article wider than the screen; it now wraps.
 - **For contributors and first-time readers**: a status line in the README that says how far the project has been
   tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
 

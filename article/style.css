@@ -50,6 +50,8 @@ thead th {
   text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-strong); text-align: left;
 }
 
+a { overflow-wrap: anywhere; }  /* long addresses wrap instead of widening the page on a phone */
+
 #refs { font-size: 0.9rem; }
 #refs .csl-entry { margin: 0.5rem 0; padding-left: 1.5rem; text-indent: -1.5rem; color: var(--ink-soft); }
 
