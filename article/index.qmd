@@ -40,6 +40,23 @@ that report every year.
 *Explore every country in the [interactive dashboard](dashboard/) · read the
 [working paper](paper.pdf) (PDF) · take the [one-page brief](brief.pdf) (PDF)*
 
+```{=html}
+<p class="fresh" id="fresh" hidden></p>
+<script>
+// The weekly check against Eurostat (scripts/check.R) leaves its result next to this page.
+if (location.protocol.startsWith("http")) fetch("data-status.json").then(r => r.ok ? r.json() : null).then(s => {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s.checked)) return;
+  const day = new Date(s.checked + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const due = s.state === "revised" || s.state === "extended", old = (Date.now() - Date.parse(s.checked)) / 864e5 > 21;
+  const text = due ? `Eurostat has published figures that are not in this article yet. It will be updated. Checked on ${day}.`
+    : old || s.state === "unreachable" ? `Last check against Eurostat: ${day}, without an answer since. Newer figures may exist.`
+    : `Checked against Eurostat on ${day}: the figures below are still the published ones.`;
+  const el = document.getElementById("fresh");
+  el.textContent = text; el.dataset.tone = due ? "due" : old || s.state === "unreachable" ? "" : "ok"; el.hidden = false;
+}).catch(() => {});
+</script>
+```
+
 ## The short version
 
 - **Half of the workforce is in the first wave.** `r f$eu_250` of employees in enterprises with

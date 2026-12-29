@@ -109,3 +109,50 @@ facts <- function(a) {
     retrieved = unique(vapply(a$sources, \(s) s$retrieved, ""))
   )
 }
+
+# What each quoted figure is, for the freshness report: a list of keys would mean nothing to a reader.
+FACT_LABELS <- c(
+  year = "Latest year of the published gap",
+  eu_2010 = "EU gap, 2010", eu_latest = "EU gap, latest year",
+  narrowed = "Countries where the gap narrowed since 2010", widened = "Countries where it widened",
+  compared = "Countries compared with 2010",
+  lowest = "Country with the lowest gap", highest = "Country with the highest gap",
+  lowest_gap = "Lowest gap", highest_gap = "Highest gap",
+  eu_2022 = "EU gap, 2022", eu_within = "EU gap inside sectors, 2022", eu_between = "EU gap between sectors, 2022",
+  within_above = "Countries where the gap inside sectors is above the headline",
+  within_above_men = "The same, at men's wages", within_above_women = "The same, at women's wages",
+  between_negative = "Countries where composition lowers the gap",
+  countries = "Countries in the decomposition", max_diff = "Largest reconciliation difference, points",
+  pooled = "Gap of pooled EU earnings",
+  hidden_top = "Countries where the headline hides most", low_but_hidden = "Low headline, wide inside sectors",
+  it_education = "Italy: women in education", it_education_m = "Italy: men in education",
+  it_health = "Italy: women in health", it_health_m = "Italy: men in health",
+  ref_dev = "Largest effect of the reference wage",
+  finer_occ = "Countries with complete occupation cells", finer_so = "Countries with complete sector by occupation cells",
+  finer_min = "Lowest gap inside finer cells", finer_max = "Highest gap inside finer cells",
+  eu_250 = "EU employees in enterprises of 250 or more", eu_50 = "EU employees in enterprises of 50 to 249",
+  min_250 = "Country with the lowest share in 250 or more", min_250_share = "Lowest share in 250 or more",
+  max_250 = "Country with the highest share in 250 or more", max_250_share = "Highest share in 250 or more",
+  size_countries = "Countries with complete earnings by size", size_wider = "Of which wider in 250 or more",
+  size_names = "Countries with earnings by size",
+  pl_small = "Poland: gap in 10 to 249", pl_large = "Poland: gap in 250 or more",
+  de_small = "Germany: gap in 10 to 249", de_large = "Germany: gap in 250 or more",
+  quadrant = "Wide inside sectors, many annual reporters", quadrant_n = "How many of those",
+  high_within_small = "Wide inside sectors, fewer annual reporters", high_within_small_n = "How many of those",
+  public_lower = "Countries with a smaller gap under public control",
+  public_compared = "Countries compared on public control", public_exception = "The exception on public control",
+  age_young = "Median gap under 25", age_peak = "Median gap at its peak", age_peak_group = "Age group of the peak"
+)
+COUNTRY_PARTS <- c(name = "name", gap = "published gap, 2022", within = "gap inside sectors, 2022",
+                   between = "gap between sectors, 2022")
+COUNTRY_KEYS <- c(it = "Italy", pl = "Poland", ro = "Romania", de = "Germany", lu = "Luxembourg")
+
+fact_label <- function(keys) {
+  part <- strsplit(keys, ".", fixed = TRUE)
+  unname(vapply(seq_along(keys), \(i) {
+    p <- part[[i]]
+    if (length(p) == 2 && p[1] %in% names(COUNTRY_KEYS)) paste0(COUNTRY_KEYS[[p[1]]], ": ", COUNTRY_PARTS[[p[2]]])
+    else if (keys[i] %in% names(FACT_LABELS)) FACT_LABELS[[keys[i]]]
+    else keys[i]
+  }, ""))
+}

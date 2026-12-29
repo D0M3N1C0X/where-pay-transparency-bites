@@ -21,6 +21,7 @@ Rscript -e 'renv::restore()'       # the exact package versions in renv.lock
 Rscript tests/testthat.R           # decomposition identities, reconciliation, quoted figures
 Rscript scripts/build.R            # outputs/, figures/, dashboard/index.html
 node tests/js/check_i18n.mjs       # the explorer has every text in English and Italian
+node --test tests/js/check_alert.mjs  # the weekly alert opens, edits and closes its issue
 quarto render                      # article, working paper and brief
 ```
 
@@ -30,7 +31,8 @@ pass too.
 ## What a change has to respect
 
 - **The working paper is published with a DOI.** A change to its results needs a new version, so open an issue first.
-- **Eurostat snapshots are dated.** Refresh them all together with `scripts/fetch.R`, never one by one.
+- **Eurostat snapshots are dated.** Refresh them all together with `scripts/fetch.R`, never one by one: see
+  [docs/updating.md](docs/updating.md).
 - **Outputs are generated.** Change the code or the data, rebuild, and commit the result in the same pull request.
 - **A figure quoted in prose must be the one the code gives.** When a published number moves, say so in
   [CHANGELOG.md](CHANGELOG.md).

@@ -3,6 +3,20 @@
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time. The working
 paper is unchanged since version 1.0 ([doi:10.5281/zenodo.23645870](https://doi.org/10.5281/zenodo.23645870)).
 
+## 29 December 2026: the study checks itself against Eurostat
+
+- **A weekly check**: every Monday the nine Eurostat tables are downloaded again and compared cell by cell with the
+  snapshots. If figures are revised, a new year appears or the next Structure of Earnings Survey comes out, an issue
+  opens with the figures the study quotes, before and after. The article and the explorer say when they were last
+  checked; "Eurostat did not answer" is shown as such, never as "nothing new".
+- **First result: every figure is still the published one.** Eurostat re-released the three pay gap tables on 26 and
+  27 November 2026, but only 270 notes changed. The snapshots stay those of 17 September.
+- **Explorer**: any two countries side by side (`#IT/PL` is a link to Italy against Poland), and a button that
+  downloads the figures on the page as CSV.
+- **For analysts**: [every column of every table explained](outputs/README.md), checked by a test.
+- **For whoever updates it**: [docs/updating.md](docs/updating.md). `scripts/fetch.R` now writes all the snapshots or
+  none, and the tests also read the figure on the cover and in the link preview.
+
 ## 21 December 2026: open to contributions
 
 - **On a phone**: a long address made the article wider than the screen; it now wraps.

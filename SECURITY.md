@@ -16,14 +16,17 @@ you read it.
 
 ## What it is built to withstand
 
-- **The dashboard is one static file.** Its data is written into the page when it is built; it makes no network
-  requests, sets no cookies, stores nothing in the browser and reads only the country code after `#`, which it
-  accepts only if it is one of the 28 it knows.
+- **The dashboard is one static file.** Its data is written into the page when it is built; it sets no
+  cookies, and in the browser it stores only the language chosen. It contacts no other site: its one request is for
+  `data-status.json`, the result of the weekly check, next to it on the same site. It reads only the country codes
+  after `#`, which it accepts only if they are among the 28 it knows.
 - **The pipeline reads only its own files.** Every table comes from the Eurostat snapshots in `data/raw/`, each with
-  its address and retrieval date. `scripts/fetch.R` is the only step that goes online, and it runs only by hand.
+  its address and retrieval date. `scripts/fetch.R`, run only by hand, is the only step that replaces
+  them. `scripts/check.R`, every week, downloads the same tables to a temporary folder to compare them, and changes
+  nothing in the repository.
 - **Dependencies are pinned** in `renv.lock`, and CI rebuilds every table and the dashboard and fails if a byte
   changes, so a changed package shows up as a changed file. The CI token is read-only; only the deploy job may
-  write to Pages. CodeQL scans the dashboard's JavaScript and the workflows on every change; Dependabot keeps the
+  write to Pages, and only the alert job may write issues. CodeQL scans the dashboard's JavaScript and the workflows on every change; Dependabot keeps the
   actions current.
 
 ## What it does not try to do
