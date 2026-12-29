@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * 1"   # every Monday: has Eurostat published something the study does not have?
 
 permissions:
   contents: read
@@ -44,6 +46,20 @@ jobs:
       - name: The explorer has every text in English and Italian
         run: node tests/js/check_i18n.mjs
 
+      - name: The alert opens, edits and closes its issue as it should
+        run: node --test tests/js/check_alert.mjs
+
+      - name: Compare the snapshots with what Eurostat publishes today
+        # Never fails the build: "could not find out" is a result too, shown on the site and raised by the alert job.
+        run: |
+          Rscript scripts/check.R _check
+          cat _check/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data-check
+          path: _check
+
       - name: Render the article, the working paper and the brief
         run: quarto render
 
@@ -66,6 +82,7 @@ jobs:
           cp _site/brief/brief.pdf site/brief.pdf
           cp dashboard/index.html site/dashboard/index.html
           cp -r figures site/figures
+          cp _check/data-status.json _check/badge.json site/
 
       - name: Add the link preview
         run: |
@@ -99,3 +116,35 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  alert:
+    # Runs on its own, so a new Eurostat release and a deploy never wait for each other.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    concurrency:
+      group: data-alert
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: data-check
+          path: _check
+
+      - name: Keep the weekly schedule alive
+        # GitHub switches off schedules after 60 days without activity in a public repository; enabling the workflow
+        # again restarts that count.
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/enable"
+
+      - name: Open, edit or close the issue about Eurostat's data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/alert.mjs _check

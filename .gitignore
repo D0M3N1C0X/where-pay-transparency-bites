@@ -13,3 +13,4 @@ _environment.local
 /_*.local
 brief/brief.typ
 brief/brief_files/
+/_check/

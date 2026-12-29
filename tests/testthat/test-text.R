@@ -27,3 +27,11 @@ test_that("the README quotes current figures", {
   )
   for (x in expected) expect_true(grepl(x, readme, fixed = TRUE), info = x)
 })
+
+test_that("the cover, the link preview and the citation quote current figures", {
+  read <- function(path) gsub("\\s+", " ", paste(readLines(path), collapse = " "))
+  claim <- paste0("in ", f$within_above, " of ", f$countries)
+  for (path in c("site-assets/cover.svg", "site-assets/og-meta.html", "README.md")) {
+    expect_true(grepl(claim, read(path), ignore.case = TRUE), info = path)
+  }
+})

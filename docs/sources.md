@@ -30,6 +30,10 @@ Text: Official Journal L 132, 17 May 2023 ([CELEX 32023L0970](https://eur-lex.eu
 | Sector cells of SES 2022 rebuild each national 2022 gap | `outputs/decomposition_2022.csv` | Numerically confirmed for all 27 countries, within 0.42 points |
 | Size classes in SES 2022 are 1-9, 10-49, 50-249, 250-499, 500-999 and 1,000+; the Directive's 100 and 150 thresholds cannot be separated | dimension `sizeclas` of `earn_ses22_53` | Verified in the data |
 
+Since 29 December 2026 the nine tables are compared with Eurostat every week ([updating.md](updating.md)). On that day
+every figure was still the published one; Eurostat had changed 270 notes (provisional, definition differs) in the
+three pay gap tables, for Czechia, Ireland, Italy and Poland.
+
 Every dataset is stored in `data/raw/` with the API address and the retrieval date.
 
 ## Literature

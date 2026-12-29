@@ -11,9 +11,9 @@
 
 <p align="center">
   <a href="https://github.com/D0M3N1C0X/where-pay-transparency-bites/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/D0M3N1C0X/where-pay-transparency-bites/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="docs/updating.md"><img alt="Eurostat data: compared every week with what Eurostat publishes" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fd0m3n1c0x.github.io%2Fwhere-pay-transparency-bites%2Fbadge.json"></a>
   <img alt="R 4.6" src="https://img.shields.io/badge/R-4.6-0071e3">
   <img alt="Quarto 1.10" src="https://img.shields.io/badge/Quarto-1.10-5e5ce6">
-  <img alt="Data: Eurostat" src="https://img.shields.io/badge/data-Eurostat-6e6e73">
   <img alt="Licence: MIT and CC BY 4.0" src="https://img.shields.io/badge/licence-MIT%20%2F%20CC%20BY%204.0-6e6e73">
 </p>
 
@@ -44,11 +44,23 @@ For an HR or reward team, it means the first report will look worse than the nat
 ## Every country, one click away
 
 The explorer is one HTML file: pick a country and see its gap over time, its sector by sector decomposition, its
-exposure to annual reporting, and its public and private, and age, breakdowns.
+exposure to annual reporting, and its public and private, and age, breakdowns. Set it against any other country, share
+the comparison as a link ([Italy against Poland](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/#IT/PL)),
+or download the figures behind it.
 
 <p align="center"><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/"><img alt="The Eurostat explorer: the EU, then Italy and Poland, with the published gap against the gap inside sectors." src="site-assets/tool.webp" width="100%"></a></p>
 
 <img alt="Where pay transparency bites" src="figures/02_where_it_bites.svg" width="100%">
+
+## It knows when it is out of date
+
+Eurostat revises these tables and adds a year to them, so a study like this one quietly goes stale. Every Monday this
+one downloads its nine tables again, compares them cell by cell with the figures it was built on, and rebuilds itself
+on the new ones if anything moved. The result is on the site and in the badge above; when an update is due, an issue
+opens with **every quoted figure that changes, before and after**.
+
+It looks at the figures, not at the release date: in November 2026 Eurostat re-released three of the tables and only
+the notes had changed. [How the check works, and how to update the study](docs/updating.md).
 
 ## What you get
 
@@ -58,7 +70,7 @@ exposure to annual reporting, and its public and private, and age, breakdowns.
 | [Dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) | anyone | One HTML file, in English and Italian: pick a country and see its gap over time, its sector by sector decomposition, its exposure to annual reporting, and its public/private and age breakdowns. |
 | [One-page brief](https://d0m3n1c0x.github.io/where-pay-transparency-bites/brief.pdf) | heads of reward and HR | One A4 page: what the first report will show against the national figure, the eight countries where the headline hides most, and what to do before June 2027. |
 | [Working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf) | researchers and reviewers | Data, method, results, robustness checks, limitations and a full country table. |
-| [`outputs/`](outputs/) | analysts | Every result as a tidy CSV. |
+| [`outputs/`](outputs/) | analysts | Every result as a tidy CSV, with [every column explained](outputs/README.md). |
 | [`docs/sources.md`](docs/sources.md) | reviewers | The source and status of every statement that does not come from the code. |
 
 ## The judgement calls
@@ -92,6 +104,10 @@ flowchart LR
     F --> G[outputs/*.csv]
     F --> H[figures + dashboard]
     F --> I[article + paper<br/>Quarto]
+    A -->|every Monday, scripts/check.R| J{same figures as<br/>the snapshots?}
+    B --> J
+    J -->|yes| K[status on the site]
+    J -->|no| L[issue: the figures that move]
 ```
 
 Requires R 4.6 and Quarto 1.10.
@@ -104,6 +120,7 @@ renv::restore()                 # the exact package versions in renv.lock
 Rscript tests/testthat.R        # decomposition identities and reconciliation
 Rscript scripts/build.R         # outputs/, figures/, dashboard/index.html
 quarto render                   # article, working paper and one-page brief into _site/
+Rscript scripts/check.R         # optional: has Eurostat published anything new? Changes nothing
 Rscript scripts/fetch.R         # optional: refresh the Eurostat snapshots
 ```
 
@@ -118,17 +135,18 @@ On macOS 13, Quarto's bundled Sass compiler does not start; point `QUARTO_DART_S
 │   ├── decompose.R      the two-fold decomposition and the EU aggregate
 │   ├── analysis.R       run_analysis(): every result in one place
 │   ├── numbers.R        the figures quoted in the text
+│   ├── freshness.R      the study against what Eurostat publishes today
 │   ├── figures.R        every chart
 │   ├── brief.R          the one-page brief: its figures and its Typst page
 │   └── theme.R          the portfolio's palette and chart style
-├── scripts/             fetch.R, build.R
+├── scripts/             fetch.R, build.R, check.R; alert.mjs opens and closes the issue
 ├── article/             the article (Quarto, HTML)
 ├── paper/               the working paper (Quarto, Typst PDF) and its bibliography
 ├── brief/               the one-page brief (Quarto, Typst PDF) and its font (Inter, OFL)
 ├── dashboard/           template.html and the built single-file dashboard
 ├── outputs/             results as CSV
 ├── figures/             README charts (SVG)
-├── docs/sources.md      verification register
+├── docs/                sources.md, the verification register; updating.md, how the study stays current
 └── tests/testthat/      unit, reconciliation and text tests
 ```
 

@@ -52,6 +52,13 @@ thead th {
 
 a { overflow-wrap: anywhere; }  /* long addresses wrap instead of widening the page on a phone */
 
+/* the result of the weekly check against Eurostat */
+.fresh { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.92rem; color: var(--muted); }
+.fresh[hidden] { display: none; }
+.fresh::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.fresh[data-tone="ok"]::before { background: #248a3d; }
+.fresh[data-tone="due"]::before { background: #ff9500; }
+
 #refs { font-size: 0.9rem; }
 #refs .csl-entry { margin: 0.5rem 0; padding-left: 1.5rem; text-indent: -1.5rem; color: var(--ink-soft); }
 
